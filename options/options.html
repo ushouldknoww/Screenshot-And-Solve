@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MusicMatch settings</title>
+  <link rel="icon" href="../icons/32.png?v=2">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <nav aria-label="Providers">
+      <ul id="providers"></ul>
+    </nav>
+
+    <form id="form" autocomplete="off">
+      <h1 id="providerName"></h1>
+      <p class="lead">Create a key in <a id="keyPage" target="_blank" rel="noreferrer"></a>, then paste it here.</p>
+
+      <div id="addressField" hidden>
+        <label for="address">Server address</label>
+        <input type="text" id="address" inputmode="url" spellcheck="false" placeholder="http://localhost:8888" aria-describedby="status">
+        <p class="hint">From another network, use the tunnel's https address, the one ending in trycloudflare.com.</p>
+      </div>
+
+      <label for="apiKey">API key</label>
+      <div class="keyField">
+        <input type="password" id="apiKey" spellcheck="false" autocomplete="off" aria-describedby="status">
+        <button type="button" id="toggleKey" aria-pressed="false">Show</button>
+      </div>
+
+      <label for="model">Model</label>
+      <select id="model"></select>
+      <p id="modelHint" class="hint"></p>
+      <div id="customModelField" hidden>
+        <label for="customModel">Model ID</label>
+        <input type="text" id="customModel" spellcheck="false">
+        <p class="hint">It must be a model that can read images.</p>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary">Verify and save</button>
+        <button type="button" id="use" hidden>Use this provider</button>
+        <button type="button" id="remove" class="danger" hidden>Remove key</button>
+      </div>
+      <p id="status" role="status"></p>
+      <button type="button" id="saveAnyway" hidden>Save without verifying</button>
+    </form>
+
+    <section id="look" aria-labelledby="lookTitle">
+      <div>
+        <h2 id="lookTitle">Appearance</h2>
+        <label class="colorField" for="textColor">
+          <input type="color" id="textColor">
+          <span class="name">Text</span>
+          <span class="hex" id="textColorHex"></span>
+        </label>
+        <label class="colorField" for="selectionColor">
+          <input type="color" id="selectionColor">
+          <span class="name">Selection box</span>
+          <span class="hex" id="selectionColorHex"></span>
+        </label>
+        <button type="button" id="resetLook">Reset appearance</button>
+      </div>
+      <fieldset>
+        <legend>Where the answer appears</legend>
+        <div id="positions"></div>
+        <p class="hint" id="positionName"></p>
+      </fieldset>
+    </section>
+
+    <footer>
+      <p id="shortcutReady">Press <kbd id="shortcut"></kbd> on a page, drag over the question and read the answer. Esc cancels.</p>
+      <p id="shortcutMissing" class="warning" hidden><strong>No shortcut is set.</strong> Another copy of this extension is probably using Ctrl+B: remove it, then assign Ctrl+B to this one. Until then, click the icon.</p>
+      <button type="button" id="editShortcut"></button>
+    </footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
